@@ -73,6 +73,7 @@ export type StickProps = {
   ink?: string; // the line colour, an rgb triple
   stride?: number; // a walking/running phase (radians); 0 standing still
   run?: number; // 0..1 how big the stride is
+  gaze?: number; // −1 looking to screen-left … 1 to screen-right
 };
 
 const HANG_L = { x: -26, y: 128 };
@@ -122,7 +123,7 @@ export const stickPose = ({ x, floor = FLOOR, s = 1, sit = 0, look = 0, handL = 
 };
 
 export const Stick: React.FC<StickProps> = (props) => {
-  const { s = 1, look = 0, rgb = COLD, glow = 0.6, opacity = 1, stool = false, sit = 0, floor = FLOOR, x, smile = 0, ink: inkRgb = "240, 244, 248" } = props;
+  const { s = 1, look = 0, rgb = COLD, glow = 0.6, opacity = 1, stool = false, sit = 0, floor = FLOOR, x, smile = 0, ink: inkRgb = "240, 244, 248", gaze = 0 } = props;
   const p = stickPose(props);
   const w = 7 * s;
   const ink = `rgba(${inkRgb},0.96)`;
@@ -142,9 +143,9 @@ export const Stick: React.FC<StickProps> = (props) => {
       <path d={d} stroke={ink} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
       <circle cx={p.head.x} cy={p.head.y} r={p.r} stroke={ink} strokeWidth={w} fill="#05070a" />
       {[-1, 1].map((k) => (
-        <circle key={k} cx={p.head.x + k * 8 * s} cy={eyeY} r={3 * s} fill={ink} />
+        <circle key={k} cx={p.head.x + (k * 8 + gaze * 9) * s} cy={eyeY} r={3 * s} fill={ink} />
       ))}
-      {smile > 0 && <path d={`M${p.head.x - 9 * s} ${eyeY + 9 * s} Q${p.head.x} ${eyeY + (9 + 7 * smile) * s} ${p.head.x + 9 * s} ${eyeY + 9 * s}`} stroke={ink} strokeWidth={2.5 * s} fill="none" strokeLinecap="round" opacity={smile} />}
+      {smile > 0 && <path d={`M${p.head.x + (gaze * 9 - 9) * s} ${eyeY + 9 * s} Q${p.head.x + gaze * 9 * s} ${eyeY + (9 + 7 * smile) * s} ${p.head.x + (gaze * 9 + 9) * s} ${eyeY + 9 * s}`} stroke={ink} strokeWidth={2.5 * s} fill="none" strokeLinecap="round" opacity={smile} />}
     </svg>
   );
 };
