@@ -70,6 +70,9 @@ export type StickProps = {
   opacity?: number;
   stool?: boolean;
   smile?: number; // 0..1, a small arc under the eyes
+  ink?: string; // the line colour, an rgb triple
+  stride?: number; // a walking/running phase (radians); 0 standing still
+  run?: number; // 0..1 how big the stride is
 };
 
 const HANG_L = { x: -26, y: 128 };
@@ -88,7 +91,7 @@ const ik = (S: P, T: P, a: number, b: number, side: number): P => {
 
 // Every joint, in screen coordinates — scenes use the hands to hang a phone,
 // a chain, a contract on them.
-export const stickPose = ({ x, floor = FLOOR, s = 1, sit = 0, look = 0, handL = HANG_L, handR = HANG_R }: StickProps) => {
+export const stickPose = ({ x, floor = FLOOR, s = 1, sit = 0, look = 0, handL = HANG_L, handR = HANG_R, stride = 0, run = 0 }: StickProps) => {
   const L = (v: number) => v * s;
   const hipY = floor - L(150 - 38 * sit);
   const hip = { x, y: hipY };
@@ -96,10 +99,14 @@ export const stickPose = ({ x, floor = FLOOR, s = 1, sit = 0, look = 0, handL = 
   const shoulder = { x, y: neck.y + L(14) };
   const r = L(25);
   const head = { x, y: neck.y - r - L(6) + L(look < 0 ? -look * 12 : -look * 4) };
-  const legs = [-1, 1].map((d) => ({
-    knee: { x: x + d * L(14 + 26 * sit), y: hipY + L(75 - 65 * sit) },
-    foot: { x: x + d * L(22 + 20 * sit), y: floor },
-  }));
+  const legs = [-1, 1].map((d) => {
+    const sw = run * Math.sin(stride + (d > 0 ? Math.PI : 0));
+    const lift = run * Math.max(0, Math.sin(stride + (d > 0 ? Math.PI : 0) + Math.PI / 2));
+    return {
+      knee: { x: x + d * L(14 + 26 * sit) + L(30 * sw), y: hipY + L(75 - 65 * sit) - L(18 * lift) },
+      foot: { x: x + d * L(22 + 20 * sit) + L(46 * sw), y: floor - L(30 * lift) },
+    };
+  });
   const hl = { x: shoulder.x + L(handL.x), y: shoulder.y + L(handL.y) };
   const hr = { x: shoulder.x + L(handR.x), y: shoulder.y + L(handR.y) };
   const arms = [
@@ -115,10 +122,10 @@ export const stickPose = ({ x, floor = FLOOR, s = 1, sit = 0, look = 0, handL = 
 };
 
 export const Stick: React.FC<StickProps> = (props) => {
-  const { s = 1, look = 0, rgb = COLD, glow = 0.6, opacity = 1, stool = false, sit = 0, floor = FLOOR, x, smile = 0 } = props;
+  const { s = 1, look = 0, rgb = COLD, glow = 0.6, opacity = 1, stool = false, sit = 0, floor = FLOOR, x, smile = 0, ink: inkRgb = "240, 244, 248" } = props;
   const p = stickPose(props);
   const w = 7 * s;
-  const ink = "rgba(240,244,248,0.96)";
+  const ink = `rgba(${inkRgb},0.96)`;
   const seg = (a: P, b: P) => `M${a.x} ${a.y} L${b.x} ${b.y}`;
   const d = [seg(p.hip, p.neck), ...p.legs.map((l) => seg(p.hip, l.knee) + seg(l.knee, l.foot).replace("M", " M")), ...p.arms.map((a) => seg(p.shoulder, a.elbow) + seg(a.elbow, a.hand).replace("M", " M"))].join(" ");
   const eyeY = p.head.y - look * 9 * s;
