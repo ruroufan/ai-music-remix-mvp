@@ -79,7 +79,7 @@ export const HubermanScene: React.FC<SceneProps> = ({ lines, cues, duration }) =
             {enemy > 0 && (
               <div style={{ position: "absolute", left: BX - 560, top: BY - 120, opacity: enemy, fontSize: 70, fontWeight: 900, letterSpacing: 12, color: "rgb(150,156,166)" }}>
                 敌人
-                <div style={{ position: "absolute", left: -12, top: 44, height: 8, width: 180 * strike, background: `rgb(${AMBER})`, boxShadow: `0 0 18px rgba(${AMBER},0.8)` }} />
+                <div style={{ position: "absolute", left: -6, top: 12, height: 7, width: 190 * strike, background: `rgb(${AMBER})`, boxShadow: `0 0 18px rgba(${AMBER},0.8)`, transform: "rotate(22deg)", transformOrigin: "left center" }} />
               </div>
             )}
             <FocusBox x={core.x} y={core.y} w={260 - 110 * look} h={220 - 90 * look} progress={here} label={look > 0.5 ? "看一眼" : "这里"} color={`rgb(${AMBER})`} />

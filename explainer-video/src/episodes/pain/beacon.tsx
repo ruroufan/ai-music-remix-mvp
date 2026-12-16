@@ -41,7 +41,7 @@ export type BeaconProps = {
 export const Beams: React.FC<BeaconProps> = ({ x, y, frame, s = 1, k = 1, warm = 0, spin = 1, cover = 0, beams = 1 }) => {
   if (k <= 0.01) return null;
   const rgb = lampRgb(warm);
-  const through = Math.pow(0.42, cover);
+  const through = Math.pow(0.6, cover);
   const a = angle(frame, spin);
   const cy = y - 34 * s;
   return (
@@ -69,7 +69,7 @@ export const Beams: React.FC<BeaconProps> = ({ x, y, frame, s = 1, k = 1, warm =
 // the lamp itself, and the cloth over it
 export const Beacon: React.FC<BeaconProps> = ({ x, y, frame, s = 1, k = 1, warm = 0, spin = 1, cover = 0 }) => {
   const rgb = lampRgb(warm);
-  const through = Math.pow(0.42, cover);
+  const through = Math.pow(0.6, cover);
   const f = flashAt(frame, spin);
   const lit = k * (0.45 + 0.55 * f);
   const layers = Math.ceil(cover - 1e-6);
@@ -90,13 +90,13 @@ export const Beacon: React.FC<BeaconProps> = ({ x, y, frame, s = 1, k = 1, warm 
           const dy = -(1 - part) * 160, op = Math.min(1, part * 1.5);
           const w = 54 + 10 * i, h = 92 + 10 * i;
           const sag = 6 * Math.sin(frame / 9 + i);
-          const glowThrough = k * Math.pow(0.42, i + 1) * (0.4 + 0.6 * f);
+          const glowThrough = k * Math.pow(0.7, i) * (0.5 + 0.5 * f);
           return (
             <g key={i} transform={`translate(0 ${dy}) rotate(${(i % 2 ? 4 : -3) * (1 - part)})`} opacity={op}>
               <path d={`M${-w} ${18} Q${-w + 6} ${-h + 30} 0 ${-h} Q${w - 6} ${-h + 30} ${w} ${18} Q${w / 2} ${8 + sag} 0 ${20} Q${-w / 2} ${10 - sag} ${-w} ${18} Z`} fill={`rgba(${CLOTH},0.97)`} stroke="rgba(150,144,160,0.7)" strokeWidth={2} />
               <path d={`M${-w * 0.4} ${10} Q${-w * 0.3} ${-h * 0.5} ${-w * 0.08} ${-h + 10} M${w * 0.35} ${12} Q${w * 0.25} ${-h * 0.4} ${w * 0.05} ${-h + 14}`} stroke="rgba(40,36,46,0.8)" strokeWidth={3} fill="none" />
               {/* the red still bleeding through the weave */}
-              <ellipse cx={0} cy={-h * 0.45} rx={w * 0.6} ry={h * 0.35} fill={`rgba(${rgb},${0.65 * glowThrough})`} style={{ filter: "blur(10px)" }} />
+              <ellipse cx={0} cy={-h * 0.45} rx={w * 0.6} ry={h * 0.35} fill={`rgba(${rgb},${0.85 * glowThrough})`} style={{ filter: "blur(10px)" }} />
             </g>
           );
         })}
