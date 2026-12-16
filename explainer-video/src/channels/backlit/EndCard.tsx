@@ -6,8 +6,8 @@ import { useEpisode } from "../../EpisodeContext";
 
 // Channel outro: aperture mark, channel name, series + topic, and the sign-off
 // line, which types itself in (three characters per beat) starting at `signoffAt`
-// (scene-local frame).
-export const EndCard: React.FC<{ opacity: number; signoffAt: number }> = ({ opacity, signoffAt }) => {
+// (scene-local frame). `tagline`, when given, sits under the channel name.
+export const EndCard: React.FC<{ opacity: number; signoffAt: number; tagline?: string }> = ({ opacity, signoffAt, tagline }) => {
   const frame = useCurrentFrame();
   const { brand, timeline } = useEpisode();
   const text = brand.signoff ?? "";
@@ -16,6 +16,7 @@ export const EndCard: React.FC<{ opacity: number; signoffAt: number }> = ({ opac
     <div style={{ position: "absolute", inset: 0, opacity, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 24 }}>
       <ApertureMark size={110} />
       <div style={{ fontSize: 64, fontWeight: 900, letterSpacing: 24 }}>{brand.channel}</div>
+      {tagline && <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: 12, color: `rgb(${palette.halo})` }}>{tagline}</div>}
       <div style={{ fontFamily: fonts.mono, fontSize: 20, letterSpacing: 8, color: palette.dim }}>
         {brand.channelLatin} · {brand.series} {brand.topic}
       </div>

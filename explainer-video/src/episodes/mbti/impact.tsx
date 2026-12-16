@@ -33,14 +33,16 @@ const useEnergy = () => {
   return id ? data.moods[id]?.energy ?? 0 : 0;
 };
 
-// Behind the scene: the giant ghost of the phrase.
-export const ImpactBack: React.FC<{ lines: SceneProps["lines"]; cues: number[]; duration: number }> = ({ lines, cues, duration }) => {
+// Behind the scene: the giant ghost of the phrase. `ghost[i]`, when given,
+// replaces the i-th hit's word ("" shows none).
+export const ImpactBack: React.FC<{ lines: SceneProps["lines"]; cues: number[]; duration: number; ghost?: (string | undefined)[] }> = ({ lines, cues, duration, ghost = [] }) => {
   const frame = useCurrentFrame();
   return (
     <>
-      {hitsOf(lines, cues, duration).map((h) => {
+      {hitsOf(lines, cues, duration).map((hit, i) => {
+        const h = ghost[i] !== undefined ? { ...hit, text: ghost[i] as string } : hit;
         const t = frame - h.at;
-        if (t < 0 || frame > h.end) return null;
+        if (t < 0 || frame > h.end || !h.text) return null;
         const fadeOut = Math.min(1, (h.end - frame) / 10);
         const slam = Math.exp(-t / 5);
         const size = Math.min(300, 1760 / Math.max(1, [...h.text].length));

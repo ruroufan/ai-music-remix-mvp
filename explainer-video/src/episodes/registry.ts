@@ -40,6 +40,7 @@ import { episode as istp, brand as istpBrand } from "./istp/episode.ts";
 import { episode as isfp, brand as isfpBrand } from "./isfp/episode.ts";
 import { episode as estp, brand as estpBrand } from "./estp/episode.ts";
 import { episode as esfp, brand as esfpBrand } from "./esfp/episode.ts";
+import { episode as desire, brand as desireBrand } from "./desire/episode.ts";
 
 export const EPISODES: Record<string, { episode: EpisodeData; brand: Brand }> = {
   pride: { episode: pride, brand: prideBrand },
@@ -80,4 +81,5 @@ export const EPISODES: Record<string, { episode: EpisodeData; brand: Brand }> = 
   isfp: { episode: isfp, brand: isfpBrand },
   estp: { episode: estp, brand: estpBrand },
   esfp: { episode: esfp, brand: esfpBrand },
+  desire: { episode: desire, brand: desireBrand },
 };
