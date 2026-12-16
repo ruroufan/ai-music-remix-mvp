@@ -44,9 +44,11 @@ import { esfp } from "./episodes/esfp";
 import { desire } from "./episodes/desire";
 import { identity } from "./episodes/identity";
 import { circle } from "./episodes/circle";
+import { pain } from "./episodes/pain";
 
 // One composition per episode. Render with `npx remotion render src/index.ts <id>`.
 const episodes: [string, EpisodeDef][] = [
+  ["Pain", pain],
   ["Circle", circle],
   ["Identity", identity],
   ["Desire", desire],
