@@ -30,7 +30,7 @@ export const EverydayScene: React.FC<SceneProps> = ({ lines, cues, duration }) =
   const pump = Math.sin(frame / 2.4) * speed;
   const heave = stop * 6 * Math.sin(frame / 5);
   const bend = stop;
-  const base = { x: BASE.x - 20, floor: BASE.y - 10 + heave * 0.3, s: 1.25, sit: 0.35 * bend };
+  const base = { x: BASE.x - 20, floor: BASE.y - 10 + heave * 0.3, s: 1.25, sit: 0.6 * bend };
   const bp = stickPose(base);
   const kneeL = bp.legs[0].knee, kneeR = bp.legs[1].knee;
   const toKnee = (k: { x: number; y: number }) => ({ x: (k.x - bp.shoulder.x) / base.s, y: (k.y - bp.shoulder.y) / base.s - 6 });
@@ -49,7 +49,7 @@ export const EverydayScene: React.FC<SceneProps> = ({ lines, cues, duration }) =
         <div style={{ position: "absolute", left: 1480, top: 170, fontFamily: fonts.mono, fontSize: 56, letterSpacing: 6, color: "rgba(200,206,220,0.55)", opacity: 1 - stop }}>23:{String(10 + Math.floor(done * 5)).padStart(2, "0")}</div>
         <Checklist x={240} y={200} done={done} opacity={1 - ramp(frame, c2, 10)} />
         <Treadmill x={BASE.x} floor={BASE.y} s={1.2} frame={frame} speed={speed} />
-        <Stick {...base} stride={running ? frame / 2.2 : 0} run={speed} look={-0.1 - 0.5 * bend} handL={handL} handR={handR} ink="232, 236, 242" glow={0.35} />
+        <Stick {...base} stride={running ? frame / 2.2 : 0} run={speed} look={-0.1 - 0.8 * bend} handL={handL} handR={handR} ink="232, 236, 242" glow={0.35} />
         <Fog frame={frame} k={fog} x={1300} w={1300} />
         <FocusBox x={BASE.x} y={BASE.y - 20} w={440} h={80} progress={ramp(frame, c1 + 2 * BEAT, 8) * (1 - ramp(frame, c2, 8))} label="原地" color={`rgb(${FOG})`} />
         {q > 0 && (

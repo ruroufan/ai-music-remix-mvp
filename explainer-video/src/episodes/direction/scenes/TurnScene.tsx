@@ -33,8 +33,8 @@ export const TurnScene: React.FC<SceneProps> = ({ lines, cues, duration }) => {
   const walking = frame < stopAt || onWay;
   const warm = interpolate(frame, [c2, duration], [0, 1], clamp);
   const mapUp = mapOpen > 0.05;
-  const handL = mapUp ? { x: -20, y: -10 - 40 * up } : undefined;
-  const handR = mapUp ? { x: 20, y: -10 - 40 * up } : undefined;
+  const handL = mapUp ? { x: 50, y: 10 - 50 * up } : undefined;
+  const handR = mapUp ? { x: 110, y: 20 - 50 * up } : undefined;
   const sp = stickPose({ ...pos, handL, handR });
   const clock = hits[1] !== undefined ? ramp(frame, hits[1], 10) : 0;
   return (
@@ -45,8 +45,8 @@ export const TurnScene: React.FC<SceneProps> = ({ lines, cues, duration }) => {
         <Beacon k={0.5 + 0.4 * warm} frame={frame} />
         <Roads straight={1} loop={1} warm={0.3 + 0.6 * warm} loopDim={0.5 + 0.5 * warm} />
         <Spotlight x={pos.x} k={0.45 + 0.3 * warm} warm={warm} width={600} floor={pos.floor} />
-        <Stick {...pos} handL={handL} handR={handR} stride={walking ? frame / 7.5 : 0} run={walking ? 0.3 : 0} look={mapUp ? 0.2 + 0.7 * up - 0.5 * (1 - up) : 0.05} ink={`255, ${Math.round(236 - 20 * warm)}, ${Math.round(226 - 60 * warm)}`} rgb={WARM} glow={0.4 + 0.4 * warm} />
-        <MapSheet x={sp.shoulder.x} y={sp.shoulder.y - 20 - 50 * up} open={mapOpen} s={pos.s / 1.25} frame={frame} glow={0.4} />
+        <Stick {...pos} handL={handL} handR={handR} stride={walking ? frame / 7.5 : 0} run={walking ? 0.3 : 0} gaze={mapUp ? 1 : 0} look={mapUp ? 0.2 + 0.7 * up - 0.5 * (1 - up) : 0.05} ink={`255, ${Math.round(236 - 20 * warm)}, ${Math.round(226 - 60 * warm)}`} rgb={WARM} glow={0.4 + 0.4 * warm} />
+        <MapSheet x={sp.shoulder.x + 120 * pos.s} y={sp.shoulder.y - 10 - 60 * up} open={mapOpen} s={pos.s / 1.25} frame={frame} glow={0.4} />
         {clock > 0 && <Clock x={pos.x + 110 * pos.s} y={pos.floor - 90 * pos.s + 6 * Math.sin(frame / 3.75)} r={40 * pos.s} frame={frame} opacity={clock} />}
       </Cam>
       <Bokeh frame={frame} n={7} rgb={WARM} opacity={0.12 + 0.25 * warm} />
