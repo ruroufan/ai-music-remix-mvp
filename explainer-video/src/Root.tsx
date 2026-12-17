@@ -46,9 +46,11 @@ import { identity } from "./episodes/identity";
 import { circle } from "./episodes/circle";
 import { pain } from "./episodes/pain";
 import { direction } from "./episodes/direction";
+import { leverage } from "./episodes/leverage";
 
 // One composition per episode. Render with `npx remotion render src/index.ts <id>`.
 const episodes: [string, EpisodeDef][] = [
+  ["Leverage", leverage],
   ["Direction", direction],
   ["Pain", pain],
   ["Circle", circle],

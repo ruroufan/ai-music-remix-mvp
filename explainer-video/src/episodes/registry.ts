@@ -45,6 +45,7 @@ import { episode as identity, brand as identityBrand } from "./identity/episode.
 import { episode as circle, brand as circleBrand } from "./circle/episode.ts";
 import { episode as pain, brand as painBrand } from "./pain/episode.ts";
 import { episode as direction, brand as directionBrand } from "./direction/episode.ts";
+import { episode as leverage, brand as leverageBrand } from "./leverage/episode.ts";
 
 export const EPISODES: Record<string, { episode: EpisodeData; brand: Brand }> = {
   pride: { episode: pride, brand: prideBrand },
@@ -90,4 +91,5 @@ export const EPISODES: Record<string, { episode: EpisodeData; brand: Brand }> = 
   circle: { episode: circle, brand: circleBrand },
   pain: { episode: pain, brand: painBrand },
   direction: { episode: direction, brand: directionBrand },
+  leverage: { episode: leverage, brand: leverageBrand },
 };
