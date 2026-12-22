@@ -9,8 +9,9 @@
     "studio": "remotion studio src/index.ts",
     "music": "node scripts/music.mjs",
     "voiceover": "node scripts/voiceover.mjs",
-    "prerender": "node scripts/music.mjs schedule",
-    "render": "remotion render src/index.ts Schedule out/schedule.mp4",
+    "prerender": "node scripts/music.mjs emotion",
+    "render": "remotion render src/index.ts Emotion out/emotion.mp4",
+    "render:schedule": "node scripts/music.mjs schedule && remotion render src/index.ts Schedule out/schedule.mp4",
     "render:leverage": "node scripts/music.mjs leverage && remotion render src/index.ts Leverage out/leverage.mp4",
     "render:direction": "node scripts/music.mjs direction && remotion render src/index.ts Direction out/direction.mp4",
     "render:pain": "node scripts/music.mjs pain && remotion render src/index.ts Pain out/pain.mp4",
@@ -55,7 +56,7 @@
     "render:inferiority": "node scripts/music.mjs inferiority && remotion render src/index.ts Inferiority out/inferiority.mp4",
     "render:pleasing": "node scripts/music.mjs pleasing && remotion render src/index.ts Pleasing out/pleasing.mp4",
     "render:pride": "node scripts/music.mjs pride && remotion render src/index.ts Pride out/pride.mp4",
-    "still": "remotion still src/index.ts Schedule out/still.png --frame=300",
+    "still": "remotion still src/index.ts Emotion out/still.png --frame=300",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
