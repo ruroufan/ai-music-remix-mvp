@@ -16,7 +16,7 @@
 - **文案处理**：重点词用 `【【】】` 标出，次重点用 `【】`。没有旁白，只有字幕和音乐。
 - **结尾**：必须以频道结束语收尾（`channel.signoff` 作为最后一行，配 EndCard）。
 - **画面**：文案里给了「画面」就照做；没给时，自己设计一个贯穿全片的核心意象。
-- **配乐**：每期换一种新风格，写成 `scripts/audio/score-<风格>.mjs`。已用过：drive、ambient、clockwork、lofi、cassette、cinematic、guochao、stompclap、afrohouse、futurebass、electroswing、phonk、dembow、acid、breakbeat、frenchhouse、glitchhop、industrial、trance、arenarock、funk、dreampop、bossanova、gospel、chiptune、minimalism、triphop、marching、disco、blues、folk、surf、samba、tango、dub、garage、neosoul、amapiano、cumbia、baroque、flamenco、ska。
+- **配乐**：每期换一种新风格，写成 `scripts/audio/score-<风格>.mjs`。已用过：drive、ambient、clockwork、lofi、cassette、cinematic、guochao、stompclap、afrohouse、futurebass、electroswing、phonk、dembow、acid、breakbeat、frenchhouse、glitchhop、industrial、trance、arenarock、funk、dreampop、bossanova、gospel、chiptune、minimalism、triphop、marching、disco、blues、folk、surf、samba、tango、dub、garage、neosoul、amapiano、cumbia、baroque、flamenco、ska、ukulele、guqin、synthwave（后三种是风格样品 `src/samples/` 用的）。
 - **流程**：
   1. 跑 `npx tsc --noEmit --noUnusedLocals`。
   2. 渲染半分辨率草稿，做联系表逐镜检查。
@@ -42,6 +42,10 @@
   5. 跑 `node render.js`。
   6. 把音频做到 -14.5 LUFS，再做一个 CRF 26 的发送版，然后发给用户。
 - **缺图兜底**：assets/img/ 缺图时，用纯黑底加该镜头的描边大字代替，并告诉用户缺了哪些图。
+
+### 风格样品（`explainer-video/src/samples/`）
+
+同一条约 40 秒的短脚本做成三种候选新视觉，供挑选替代暗黑剧场：`SamplePaper`（A 纸片拼贴，配乐 ukulele）、`SampleInk`（B 水墨国风，配乐 guqin）、`SampleNeon`（C 霓虹故障，配乐 synthwave）。配乐由 `scripts/samples-music.mjs` 生成，命中帧与画面共用 `src/samples/script.json` 和同一套计算；`npm run render:samples` 一次渲染三条。
 
 ## 通用
 

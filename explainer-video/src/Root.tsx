@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import "./fonts";
 import { EpisodeVideo, type EpisodeDef } from "./EpisodeVideo";
 import { FPS, HEIGHT, WIDTH } from "./theme";
+import { InkSample, NeonSample, PaperSample, inkTL, neonTL, paperTL } from "./samples";
 import { pride } from "./episodes/pride";
 import { pleasing } from "./episodes/pleasing";
 import { inferiority } from "./episodes/inferiority";
@@ -115,5 +116,9 @@ export const Root: React.FC = () => (
         height={HEIGHT}
       />
     ))}
+    {/* style samples: one short script in three candidate looks */}
+    <Composition id="SamplePaper" component={PaperSample} durationInFrames={paperTL.total} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Composition id="SampleInk" component={InkSample} durationInFrames={inkTL.total} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Composition id="SampleNeon" component={NeonSample} durationInFrames={neonTL.total} fps={FPS} width={WIDTH} height={HEIGHT} />
   </>
 );
