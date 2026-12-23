@@ -48,6 +48,7 @@ import { episode as direction, brand as directionBrand } from "./direction/episo
 import { episode as leverage, brand as leverageBrand } from "./leverage/episode.ts";
 import { episode as schedule, brand as scheduleBrand } from "./schedule/episode.ts";
 import { episode as emotion, brand as emotionBrand } from "./emotion/episode.ts";
+import { episode as separation, brand as separationBrand } from "./separation/episode.ts";
 
 export const EPISODES: Record<string, { episode: EpisodeData; brand: Brand }> = {
   pride: { episode: pride, brand: prideBrand },
@@ -96,4 +97,5 @@ export const EPISODES: Record<string, { episode: EpisodeData; brand: Brand }> = 
   leverage: { episode: leverage, brand: leverageBrand },
   schedule: { episode: schedule, brand: scheduleBrand },
   emotion: { episode: emotion, brand: emotionBrand },
+  separation: { episode: separation, brand: separationBrand },
 };
