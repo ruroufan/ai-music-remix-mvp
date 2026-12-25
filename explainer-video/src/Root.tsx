@@ -52,9 +52,11 @@ import { schedule } from "./episodes/schedule";
 import { emotion } from "./episodes/emotion";
 import { separation } from "./episodes/separation";
 import { attention } from "./episodes/attention";
+import { envy } from "./episodes/envy";
 
 // One composition per episode. Render with `npx remotion render src/index.ts <id>`.
 const episodes: [string, EpisodeDef][] = [
+  ["Envy", envy],
   ["Attention", attention],
   ["Separation", separation],
   ["Emotion", emotion],

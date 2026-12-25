@@ -9,8 +9,9 @@
     "studio": "remotion studio src/index.ts",
     "music": "node scripts/music.mjs",
     "voiceover": "node scripts/voiceover.mjs",
-    "prerender": "node scripts/music.mjs attention",
-    "render": "remotion render src/index.ts Attention out/attention.mp4",
+    "prerender": "node scripts/music.mjs envy",
+    "render": "remotion render src/index.ts Envy out/envy.mp4",
+    "render:attention": "node scripts/music.mjs attention && remotion render src/index.ts Attention out/attention.mp4",
     "render:separation": "node scripts/music.mjs separation && remotion render src/index.ts Separation out/separation.mp4",
     "render:samples": "node scripts/samples-music.mjs && remotion render src/index.ts SamplePaper out/sample-paper.mp4 && remotion render src/index.ts SampleInk out/sample-ink.mp4 && remotion render src/index.ts SampleNeon out/sample-neon.mp4",
     "render:emotion": "node scripts/music.mjs emotion && remotion render src/index.ts Emotion out/emotion.mp4",
@@ -59,7 +60,7 @@
     "render:inferiority": "node scripts/music.mjs inferiority && remotion render src/index.ts Inferiority out/inferiority.mp4",
     "render:pleasing": "node scripts/music.mjs pleasing && remotion render src/index.ts Pleasing out/pleasing.mp4",
     "render:pride": "node scripts/music.mjs pride && remotion render src/index.ts Pride out/pride.mp4",
-    "still": "remotion still src/index.ts Attention out/still.png --frame=300",
+    "still": "remotion still src/index.ts Envy out/still.png --frame=300",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
