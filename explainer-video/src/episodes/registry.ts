@@ -52,6 +52,7 @@ import { episode as separation, brand as separationBrand } from "./separation/ep
 import { episode as attention, brand as attentionBrand } from "./attention/episode.ts";
 import { episode as envy, brand as envyBrand } from "./envy/episode.ts";
 import { episode as boundary, brand as boundaryBrand } from "./boundary/episode.ts";
+import { episode as body, brand as bodyBrand } from "./body/episode.ts";
 
 export const EPISODES: Record<string, { episode: EpisodeData; brand: Brand }> = {
   pride: { episode: pride, brand: prideBrand },
@@ -104,4 +105,5 @@ export const EPISODES: Record<string, { episode: EpisodeData; brand: Brand }> = 
   attention: { episode: attention, brand: attentionBrand },
   envy: { episode: envy, brand: envyBrand },
   boundary: { episode: boundary, brand: boundaryBrand },
+  body: { episode: body, brand: bodyBrand },
 };
