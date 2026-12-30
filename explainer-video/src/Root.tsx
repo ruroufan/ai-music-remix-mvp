@@ -55,9 +55,11 @@ import { attention } from "./episodes/attention";
 import { envy } from "./episodes/envy";
 import { boundary } from "./episodes/boundary";
 import { body } from "./episodes/body";
+import { review } from "./episodes/review";
 
 // One composition per episode. Render with `npx remotion render src/index.ts <id>`.
 const episodes: [string, EpisodeDef][] = [
+  ["Review", review],
   ["Body", body],
   ["Boundary", boundary],
   ["Envy", envy],
