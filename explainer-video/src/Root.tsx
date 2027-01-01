@@ -57,9 +57,11 @@ import { boundary } from "./episodes/boundary";
 import { body } from "./episodes/body";
 import { review } from "./episodes/review";
 import { alone } from "./episodes/alone";
+import { longterm } from "./episodes/longterm";
 
 // One composition per episode. Render with `npx remotion render src/index.ts <id>`.
 const episodes: [string, EpisodeDef][] = [
+  ["LongTerm", longterm],
   ["Alone", alone],
   ["Review", review],
   ["Body", body],
