@@ -56,6 +56,7 @@ import { episode as body, brand as bodyBrand } from "./body/episode.ts";
 import { episode as review, brand as reviewBrand } from "./review/episode.ts";
 import { episode as alone, brand as aloneBrand } from "./alone/episode.ts";
 import { episode as longterm, brand as longtermBrand } from "./longterm/episode.ts";
+import { episode as three, brand as threeBrand } from "./three/episode.ts";
 
 export const EPISODES: Record<string, { episode: EpisodeData; brand: Brand }> = {
   pride: { episode: pride, brand: prideBrand },
@@ -112,4 +113,5 @@ export const EPISODES: Record<string, { episode: EpisodeData; brand: Brand }> = 
   review: { episode: review, brand: reviewBrand },
   alone: { episode: alone, brand: aloneBrand },
   longterm: { episode: longterm, brand: longtermBrand },
+  three: { episode: three, brand: threeBrand },
 };
